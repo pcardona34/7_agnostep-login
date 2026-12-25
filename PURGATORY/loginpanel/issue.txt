@@ -1,0 +1,210 @@
+Before logout
+*************
+
+pgrep -a -x loginpanel
+3068 loginpanel -GSX11HandlesWindowDecorations NO
+
+ps -o pid,ppid,pgid,sid,cmd -p 3068
+    PID    PPID    PGID     SID CMD
+   3068    3067    3067    3067 loginpanel -GSX11HandlesWindowDecorations NO
+   
+pstree -ap 3068
+loginpanel,3068 -GSX11HandlesWindowDecorations NO
+  |-Xorg,3069 :0 -nolisten tcp -auth /tmp/loginpanel-auth-woKrLK
+  |   |-{Xorg},3070
+  |   `-{Xorg},3076
+  `-wmaker,4940
+      `-wmaker,4941 --for-real
+          |-AClock,4945 -autolaunch YES
+          |-Epeira,5013
+          |   `-epeira_socket,5020 0x1400186 0 0 1200 900...
+          |-GWorkspace,5108
+          |   |-Gem,5164 -GSFilePath/home/patrick/SOURCES/ag
+          |   `-ddbd,5162 --daemon --auto
+          |-Recycler,4944 -autolaunch YES
+          `-Terminal,5200
+              `-bash,5255
+                  `-pstree,5276 -ap 3068
+                  
+loginctl session-status c5
+c5 - patrick (1000)
+  Since: Fri 2026-12-25 16:03:04 CET; 1h 44min ago
+  State: closing
+ Leader: 3068 (loginpanel)
+   Seat: seat0; vc2
+Display: :0
+ Remote: no
+Service: loginpanel
+   Type: x11
+  Class: user
+   Idle: no
+   Unit: session-c5.scope
+         ├─5:245m3068 loginpanel -GSX11HandlesWindowDecorations NO
+         ├─5:245m3177 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 -->
+         ├─5:245m3199 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 -->
+         ├─5:245m3222 /usr/libexec/at-spi-bus-launcher
+         ├─5:245m3228 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility>
+         ├─5:245m3234 /usr/libexec/at-spi2-registryd --use-gnome-session
+         ├─5:245m3596 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 -->
+         ├─5:245m3687 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 -->
+         ├─5:245m3727 /usr/libexec/at-spi-bus-launcher
+         ├─5:245m3733 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility>
+         ├─5:245m3767 /usr/libexec/at-spi2-registryd --use-gnome-session
+         ├─5:245m4133 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 -->
+         ├─5:245m4177 /usr/libexec/at-spi-bus-launcher
+         ├─5:245m4183 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility>
+         ├─5:245m4217 /usr/libexec/at-spi2-registryd --use-gnome-session
+         ├─5:245m4940 wmaker
+         ├─5:245m4941 wmaker --for-real
+         ├─5:245m4944 /usr/GNUstep/Local/Applications/Recycler.app/Recycler -autolaunch YES
+         ├─5:245m4945 /usr/GNUstep/Local/Applications/AClock.app/AClock -autolaunch YES
+         ├─5:245m4956 /bin/bash /home/patrick/GNUstep/Library/WindowMaker/autostart
+         ├─5:245m4981 dunst -conf /home/patrick/.config/dunstrc
+         ├─5:245m5007 dbus-launch --autolaunch=7074070ca2d749649bd53ec78076c32d --binary-syntax -->
+         ├─5:245m5010 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 -->
+         ├─5:245m5013 /usr/GNUstep/Local/Applications/Epeira.app/Epeira
+         ├─5:245m5018 /usr/GNUstep/Local/Tools/gpbs -GSStartupNotification GSStartup-GPBS --auto ->
+         ├─5:245m5020 /usr/local/bin/epeira_socket 0x1400186 0 0 1200 900 "https://duck.ai\n\n\n\n>
+         ├─5:245m5024 /usr/bin/surf -e 0x1800007 -z 1.5 "https://duck.ai\n\n\n\n\n\n\n\n\n\n\n\n\n>
+         ├─5:245m5034 /usr/lib/aarch64-linux-gnu/webkit2gtk-4.1/WebKitNetworkProcess 2 20
+         ├─5:245m5048 /usr/libexec/at-spi-bus-launcher
+         ├─5:245m5054 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility>
+         ├─5:245m5055 /usr/lib/aarch64-linux-gnu/webkit2gtk-4.1/WebKitWebProcess 4 23
+         ├─5:245m5088 /usr/libexec/at-spi2-registryd --use-gnome-session
+         ├─5:245m5108 /usr/GNUstep/Local/Applications/GWorkspace.app/GWorkspace
+         ├─5:245m5162 /usr/GNUstep/Local/Tools/ddbd --daemon --auto
+         ├─5:245m5164 /usr/GNUstep/Local/Applications/Gem.app/Gem -GSFilePath /home/patrick/SOURCE>
+         ├─5:245m5200 /usr/GNUstep/Local/Applications/Terminal.app/Terminal
+         ├─5:245m5255 /bin/bash
+         ├─5:245m5291 loginctl session-status c5
+         └─5:245m5292 pager
+
+Dec 25 17:42:58 pi500 loginpaneld[4941]:         Request minor code: 0
+Dec 25 17:42:58 pi500 loginpaneld[4941]:         Resource ID: 0x24000e4
+Dec 25 17:42:58 pi500 loginpaneld[4941]:         Error serial: 30196
+Dec 25 17:42:58 pi500 wmaker[4941]: 5:185m5:185m(catchXError(startup.c:118)): warning: internal X error:>
+                                    5:185m        Request code: 12 X_ConfigureWindow
+                                    5:185m        Request minor code: 0
+                                    5:185m        Resource ID: 0x24000e4
+                                    5:185m        Error serial: 30196
+Dec 25 17:43:10 pi500 loginpaneld[4941]: wmaker(handle_inotify_events(event.c:367)): warning>
+Dec 25 17:43:10 pi500 wmaker[4941]: 5:185m5:185m(handle_inotify_events(event.c:367)): warning: Inotify: >
+Dec 25 17:43:14 pi500 loginpaneld[5200]: 2026-12-25 17:43:14.248 Terminal[5200:5200] Warning>
+Dec 25 17:43:14 pi500 loginpaneld[5200]: 2026-12-25 17:43:14.256 Terminal[5200:5200] File NS>
+Dec 25 17:43:14 pi500 loginpaneld[5200]: 2026-12-25 17:43:14.256 Terminal[5200:5200] File NS>
+Dec 25 17:43:14 pi500 loginpaneld[5200]: 2026-12-25 17:43:14.256 Terminal[5200:5200] NSFont
+
+*****************************
+After logout
+***************************** 
+loginctl list-sessions;loginctl session-status c5;systemctl status session-c5.scope
+
+
+SESSION  UID USER    SEAT  LEADER CLASS   TTY  IDLE SINCE
+      3 1000 patrick seat0 1038   user    tty1 no   -
+      4 1000 patrick -     1245   manager -    no   -
+      5 1000 patrick seat0 2022   user    tty3 yes  2h 6min ago
+     c2 1000 patrick seat0 1494   user    -    no   -
+     c5 1000 patrick seat0 3068   user    -    no   -
+
+5 sessions listed.
+c5 - patrick (1000)
+  Since: Fri 2026-12-25 16:03:04 CET; 1h 49min ago
+  State: closing
+ Leader: 3068 (loginpanel)
+   Seat: seat0; vc2
+Display: :0
+ Remote: no
+Service: loginpanel
+   Type: x11
+  Class: user
+   Idle: no
+   Unit: session-c5.scope
+         ├─3068 loginpanel -GSX11HandlesWindowDecorations NO
+         ├─3177 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+         ├─3199 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+         ├─3222 /usr/libexec/at-spi-bus-launcher
+         ├─3228 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 13 --address=unix:path=/home/patrick/.cache/at-spi/bus_0
+         ├─3234 /usr/libexec/at-spi2-registryd --use-gnome-session
+         ├─3596 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+         ├─3687 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+         ├─3727 /usr/libexec/at-spi-bus-launcher
+         ├─3733 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 13 --address=unix:path=/home/patrick/.cache/at-spi/bus_0
+         ├─3767 /usr/libexec/at-spi2-registryd --use-gnome-session
+         ├─4133 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+         ├─4177 /usr/libexec/at-spi-bus-launcher
+         ├─4183 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 13 --address=unix:path=/home/patrick/.cache/at-spi/bus_0
+         ├─4217 /usr/libexec/at-spi2-registryd --use-gnome-session
+         ├─4944 /usr/GNUstep/Local/Applications/Recycler.app/Recycler -autolaunch YES
+         ├─4945 /usr/GNUstep/Local/Applications/AClock.app/AClock -autolaunch YES
+         ├─5010 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+         ├─5048 /usr/libexec/at-spi-bus-launcher
+         ├─5054 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 13 --address=unix:path=/home/patrick/.cache/at-spi/bus_0
+         └─5088 /usr/libexec/at-spi2-registryd --use-gnome-session
+
+déc. 25 17:51:51 pi500 loginpaneld[5162]: 2026-12-25 17:51:51.197 ddbd[5162:5162] ddbd: connection became invalid, shutting down
+déc. 25 17:51:53 pi500 loginpaneld[4941]: wmaker(getPropList(proplist.c:885)): warning: syntax error in file /home/patrick/.local/share/WindowMaker/appearance.menu, line 1: was expecting a string, data, array or dictionary. If it's a string, try enclosing it with ".
+déc. 25 17:51:53 pi500 loginpaneld[4941]: wmaker(getPropList(proplist.c:888)): warning: Comments are not allowed inside WindowMaker owned domain files.
+déc. 25 17:51:53 pi500 wmaker[4941]: (getPropList(proplist.c:885)): warning: syntax error in file /home/patrick/.local/share/WindowMaker/appearance.menu, line 1: was expecting a string, data, array or dictionary. If it's a string, try enclosing it with ".
+déc. 25 17:51:53 pi500 wmaker[4941]: (getPropList(proplist.c:888)): warning: Comments are not allowed inside WindowMaker owned domain files.
+déc. 25 17:51:54 pi500 loginpaneld[4941]: wmaker(getPropList(proplist.c:885)): warning: syntax error in file /home/patrick/.local/share/WindowMaker/appearance.menu, line 1: was expecting a string, data, array or dictionary. If it's a string, try enclosing it with ".
+déc. 25 17:51:54 pi500 loginpaneld[4941]: wmaker(getPropList(proplist.c:888)): warning: Comments are not allowed inside WindowMaker owned domain files.
+déc. 25 17:51:54 pi500 wmaker[4941]: (getPropList(proplist.c:885)): warning: syntax error in file /home/patrick/.local/share/WindowMaker/appearance.menu, line 1: was expecting a string, data, array or dictionary. If it's a string, try enclosing it with ".
+déc. 25 17:51:54 pi500 wmaker[4941]: (getPropList(proplist.c:888)): warning: Comments are not allowed inside WindowMaker owned domain files.
+déc. 25 17:51:59 pi500 loginpanel[3068]: pam_unix(loginpanel:session): session closed for user patrick
+● session-c5.scope - Session c5 of User patrick
+     Loaded: loaded (/run/systemd/transient/session-c5.scope; transient)
+  Transient: yes
+     Active: active (abandoned) since Fri 2026-12-25 16:03:04 CET; 1h 50min ago
+ Invocation: 90b916d093ac4cdea121e47b1f44e19c
+      Tasks: 49
+        CPU: 12min 2.630s
+     CGroup: /user.slice/user-1000.slice/session-c5.scope
+             ├─3068 loginpanel -GSX11HandlesWindowDecorations NO
+             ├─3177 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+             ├─3199 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+             ├─3222 /usr/libexec/at-spi-bus-launcher
+             ├─3228 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 13 --address=unix:path=/home/patrick/.cache/at-spi/bus_0
+             ├─3234 /usr/libexec/at-spi2-registryd --use-gnome-session
+             ├─3596 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+             ├─3687 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+             ├─3727 /usr/libexec/at-spi-bus-launcher
+             ├─3733 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 13 --address=unix:path=/home/patrick/.cache/at-spi/bus_0
+             ├─3767 /usr/libexec/at-spi2-registryd --use-gnome-session
+             ├─4133 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+             ├─4177 /usr/libexec/at-spi-bus-launcher
+             ├─4183 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 13 --address=unix:path=/home/patrick/.cache/at-spi/bus_0
+             ├─4217 /usr/libexec/at-spi2-registryd --use-gnome-session
+             ├─4944 /usr/GNUstep/Local/Applications/Recycler.app/Recycler -autolaunch YES
+             ├─4945 /usr/GNUstep/Local/Applications/AClock.app/AClock -autolaunch YES
+             ├─5010 /usr/bin/dbus-daemon --syslog-only --fork --print-pid 5 --print-address 7 --session
+             ├─5048 /usr/libexec/at-spi-bus-launcher
+             ├─5054 /usr/bin/dbus-daemon --config-file=/usr/share/defaults/at-spi2/accessibility.conf --nofork --print-address 13 --address=unix:path=/home/patrick/.cache/at-spi/bus_0
+             └─5088 /usr/libexec/at-spi2-registryd --use-gnome-session
+
+déc. 25 17:51:51 pi500 loginpaneld[5162]: 2026-12-25 17:51:51.197 ddbd[5162:5162] ddbd: connection became invalid, shutting down
+déc. 25 17:51:53 pi500 loginpaneld[4941]: wmaker(getPropList(proplist.c:885)): warning: syntax error in file /home/patrick/.local/share/WindowMaker/appearance.menu, line 1: was expecting a string, data, array or dictionary. If it's a string, try enclosing it with ".
+déc. 25 17:51:53 pi500 loginpaneld[4941]: wmaker(getPropList(proplist.c:888)): warning: Comments are not allowed inside WindowMaker owned domain files.
+déc. 25 17:51:53 pi500 wmaker[4941]: (getPropList(proplist.c:885)): warning: syntax error in file /home/patrick/.local/share/WindowMaker/appearance.menu, line 1: was expecting a string, data, array or dictionary. If it's a string, try enclosing it with ".
+déc. 25 17:51:53 pi500 wmaker[4941]: (getPropList(proplist.c:888)): warning: Comments are not allowed inside WindowMaker owned domain files.
+déc. 25 17:51:54 pi500 loginpaneld[4941]: wmaker(getPropList(proplist.c:885)): warning: syntax error in file /home/patrick/.local/share/WindowMaker/appearance.menu, line 1: was expecting a string, data, array or dictionary. If it's a string, try enclosing it with ".
+déc. 25 17:51:54 pi500 loginpaneld[4941]: wmaker(getPropList(proplist.c:888)): warning: Comments are not allowed inside WindowMaker owned domain files.
+déc. 25 17:51:54 pi500 wmaker[4941]: (getPropList(proplist.c:885)): warning: syntax error in file /home/patrick/.local/share/WindowMaker/appearance.menu, line 1: was expecting a string, data, array or dictionary. If it's a string, try enclosing it with ".
+déc. 25 17:51:54 pi500 wmaker[4941]: (getPropList(proplist.c:888)): warning: Comments are not allowed inside WindowMaker owned domain files.
+déc. 25 17:51:59 pi500 loginpanel[3068]: pam_unix(loginpanel:session): session closed for user patrick
+
+***************************************
+AI helped synthesis
+***************************************
+
+It shows two related but distinct problems:
+The desktop itself was running under the loginpanel-launched process tree. After logout, Window Maker and most desktop applications are gone.
+session-c5.scope is still active (abandoned), with PID 3068 (loginpanel) plus D-Bus/accessibility processes and the autolaunched AClock and Recycler still in the scope. PAM reports the session closed, but the scope has not emptied.
+
+The ps output also matters: loginpanel 3068 has PGID/SID 3067, while the forked session child calls setsid(). Thus the kill(-sessionPID, …) call targets the child’s new process group—not loginpanel’s group. It can kill session processes in that group, but processes that daemonize into another group/session can escape it. The remaining AClock/Recycler and D-Bus/accessibility processes are plausible escaped or separately launched processes; the output doesn’t show their PGIDs/SIDs, so that part needs verification.
+
+The persistent leader is the clearer scope-lifecycle issue: PID 3068 opened the PAM session and remains alive as the greeter after PAM closes. The evidence is consistent with logind keeping the transient scope around in an abandoned/closing state while that leader and other processes remain. KillUserProcesses=yes would still be a risky workaround here.
+
+A useful next capture is ps -eo pid,ppid,pgid,sid,cgroup,cmd while the scope is abandoned. That will show whether the remaining processes share the session child’s process group, and which cgroup they occupy. The design-level fix to investigate is having a dedicated per-login process own the PAM session lifecycle and desktop, with the persistent greeter outside that session’s scope. The session process should close PAM and exit when the desktop ends; the greeter can then observe its exit and return to the login screen.
+
+(to be continued)

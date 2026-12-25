@@ -1,0 +1,17 @@
+# /etc/systemd/system/loginpanel.service
+[Unit]
+Description=Loginpanel display manager
+After=systemd-logind.service
+Conflicts=lightdm.service
+
+[Service]
+Type=simple
+User=root
+Environment="PATH=/usr/GNUstep/Local/Tools:/usr/GNUstep/System/Tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/usr/GNUstep/Local/Tools/loginpaneld
+Restart=on-failure
+KillMode=control-group
+
+[Install]
+WantedBy=graphical.target
+Alias=display-manager.service
