@@ -6,7 +6,7 @@ Provides a graphic login for Agnostep Desktop 3rd Edition.
 
 ## What it provides
 
-- Attemps to build and install GNUstep `Login.app`.
+- Attemps to build and install GNUstep `LoginPanel.app` as default Display Manager.
 - Fallback: in the meanwhile, preserve the use of `lightdm`.
 
 > [!NOTE]
